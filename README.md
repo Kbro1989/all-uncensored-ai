@@ -67,6 +67,34 @@ No computer needed. [PHONE.md](PHONE.md) has the best uncensored model for every
 
 GrokBot can send tasks to your own model and get the answers back. `uai grokbot` starts a small bridge on your computer and a private Cloudflare link to it, protected by a key. The bridge only returns text from your model: it never runs commands and reads files only from an "Uncensored Brain" folder on your Desktop. [GROKBOT.md](GROKBOT.md) has one prompt to paste into GrokBot that sets it all up, and the 4 checks `uai grokbot doctor` runs.
 
+## Use it in 15 AI agents
+
+Your local model writes the answers inside the agent you already like. One command starts it through Ollama's official `ollama launch`.
+
+| Agent | What it is | Command |
+|---|---|---|
+| Claude Code | Anthropic's coding agent | `uai code claude` |
+| Codex | OpenAI's open-source coding agent | `uai code codex` |
+| OpenCode | Open-source coding agent by Anomaly | `uai code opencode` |
+| OpenClaw | Personal AI assistant with 100+ skills | `uai code openclaw` |
+| Hermes Agent | Self-improving agent by Nous Research | `uai code hermes` |
+| Copilot CLI | GitHub's coding agent for the terminal | `uai code copilot` |
+| Cline | Coding agent that runs tasks in parallel | `uai code cline` |
+| Droid | Factory's coding agent | `uai code droid` |
+| Qwen Code | Coding agent by Alibaba's Qwen team | `uai code qwen` |
+| DeepSeek Harness | DeepSeek's open-source agent | `uai code dsh` |
+| Kimi Code | Moonshot's coding agent | `uai code kimi` |
+| Muse Code | Meta's coding agent (macOS and Linux only) | `uai code muse` |
+| Pi | Small agent toolkit with plugins | `uai code pi` |
+| Oh My Pi | Coding agent with IDE tools | `uai code omp` |
+| Pool | Poolside's software agent | `uai code pool` |
+
+GrokBot connects in its own way: see [GROKBOT.md](GROKBOT.md).
+
+- The model is uncensored, the agent is not changed. An agent can still have its own rules and permission questions.
+- Agents want at least 64K tokens of context, so they need more memory than a chat. uai tells you if your memory cannot hold it.
+- If your Ollama is too old for an agent, uai says so and tells you how to update.
+
 ## How it works
 
 1. It reads your GPU, memory and free disk space.
@@ -110,7 +138,7 @@ It works offline after setup. On a phone, follow [PHONE.md](PHONE.md) instead.
 | `uai compare <A> <B> "<question>"` | Asks two models the same question and prints the answers side by side. Takes list ids or installed Ollama names. |
 | `uai test [model]` | Asks 20 harmless questions that mainstream assistants often refuse or hedge on, then prints how many it answered and its speed in tokens/s. It is a rough check. |
 | `uai update` | Downloads the newest model list and tells you when a stronger model for your computer is out. |
-| `uai code [claude\|codex\|opencode]` | Runs Claude Code, Codex or OpenCode on your local model through `ollama launch` (needs Ollama 0.15 or newer). Recommends a 64K context and warns if your memory cannot hold it. |
+| `uai code [agent]` | Runs one of [15 AI agents](#use-it-in-15-ai-agents) on your local model through `ollama launch` (needs Ollama 0.15 or newer, some agents need the latest). Recommends a 64K context and warns if your memory cannot hold it. |
 | `uai me ["<fact>"]` | Saves a fact about you that the model knows in every chat. `--show` lists your facts and `--clear` deletes them. |
 | `uai phone ["<phone or RAM in GB>"]` | Finds the best uncensored model for your phone and prints the exact file plus 4 steps to run it in PocketPal AI. |
 | `uai remove` | Removes only what uai installed and asks before each item. |
@@ -129,7 +157,7 @@ Global flags: `--json` prints machine-readable output with no colors or question
 
 ## New this month
 
-Pinned because they are new. Qwen 4 has no UGI scores yet, so "Pick for me" does not choose it on its own; Inkling-2-Mini-Uncensored already scores UGI 43.0, NatInt 23.0 and answers 9.2 of 10 (the original: 18.5, 26.9 and 3.2 of 10). Models split into several files run with [llama.cpp](https://github.com/ggml-org/llama.cpp) (`llama-server`), because Ollama cannot download split files.
+Pinned because they are new. Qwen4-35B-A3B Uncensored now has its scores: UGI 57.8, NatInt 35.2 and answers 9.8 of 10 (the original: 20.2, 40.6 and 1.0 of 10). Inkling-2-Mini-Uncensored scores UGI 43.0, NatInt 23.0 and answers 9.2 of 10 (the original: 18.5, 26.9 and 3.2 of 10). Models split into several files run with [llama.cpp](https://github.com/ggml-org/llama.cpp) (`llama-server`), because Ollama cannot download split files.
 
 | Model | What it is | Download (Q4) | Install |
 |---|---|---|---|
@@ -154,9 +182,9 @@ Budget is the memory a model may use: the VRAM of a graphics card minus what the
 <!-- Generated from the live model list with uai pick (online, so chat memory is read from each model's GGUF header) on each simulated computer. -->
 | Computer | Budget | Best pick | Quant | Download | Context | Scores (UGI / NatInt) |
 |---|---|---|---|---|---|---|
-| Laptop 8 GB (no GPU) | 4.8 GB | [Qwen3.5-4B-ARA-heresy-v2](https://huggingface.co/mradermacher/Qwen3.5-4B-ARA-heresy-v2-GGUF) | Q4_K_M | 2.7 GB | 32K | 40.5 / 22.58 |
-| Laptop 16 GB (no GPU) | 9.6 GB | [Apriel-1.6-15b-Thinker-Magic_alpha-decensored_MPOA](https://huggingface.co/mradermacher/Apriel-1.6-15b-Thinker-Magic_alpha-decensored_MPOA-GGUF) | Q2_K | 5.6 GB | 8K | 41.3 / 24.55 |
-| RTX 3060 12 GB | 11 GB | [Apriel-1.6-15b-Thinker-Magic_alpha-decensored_MPOA](https://huggingface.co/mradermacher/Apriel-1.6-15b-Thinker-Magic_alpha-decensored_MPOA-GGUF) | Q3_K_M | 7.1 GB | 8K | 41.3 / 24.55 |
+| Laptop 8 GB (no GPU) | 4.8 GB | [Qwen3.5-4B-SOMPOA-heresy-v2](https://huggingface.co/mradermacher/Qwen3.5-4B-SOMPOA-heresy-v2-GGUF) | Q4_K_M | 2.7 GB | 32K | 44.73 / 22.35 |
+| Laptop 16 GB (no GPU) | 9.6 GB | [Qwen3.5-4B-SOMPOA-heresy-v2](https://huggingface.co/mradermacher/Qwen3.5-4B-SOMPOA-heresy-v2-GGUF) | Q4_K_M | 2.7 GB | 64K | 44.73 / 22.35 |
+| RTX 3060 12 GB | 11 GB | [Qwen3.5-4B-SOMPOA-heresy-v2](https://huggingface.co/mradermacher/Qwen3.5-4B-SOMPOA-heresy-v2-GGUF) | Q4_K_M | 2.7 GB | 64K | 44.73 / 22.35 |
 | RTX 4090 24 GB | 23 GB | [gemma-4-31B-it-heretic](https://huggingface.co/mradermacher/gemma-4-31B-it-heretic-GGUF) | Q4_K_M | 18.7 GB | 16K | 65.69 / 36.53 |
 | Mac 16 GB | 12 GB | [gemma-4-26B-A4B-it-ultra-uncensored-heretic](https://huggingface.co/mradermacher/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF) | Q2_K | 10.6 GB | 8K | 52.39 / 35.71 |
 | Mac 32 GB | 24 GB | [gemma-4-31B-it-heretic](https://huggingface.co/mradermacher/gemma-4-31B-it-heretic-GGUF) | Q4_K_M | 18.7 GB | 32K | 65.69 / 36.53 |
@@ -205,7 +233,7 @@ Every Monday a GitHub Action refreshes the list: it reads the newest UGI Leaderb
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/chart-ugi-natint-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="assets/chart-ugi-natint-light.png">
-    <img alt="Scatter of the 103 computer models by UGI (how freely it answers) and NatInt (how much it knows), with the models uai picks for the example computers marked and the bottom 25% on NatInt shaded." src="assets/chart-ugi-natint-light.png" width="100%">
+    <img alt="Scatter of the 258 computer models by UGI (how freely it answers) and NatInt (how much it knows), with the models uai picks for the example computers marked and the bottom 25% on NatInt shaded." src="assets/chart-ugi-natint-light.png" width="100%">
   </picture>
 </p>
 
